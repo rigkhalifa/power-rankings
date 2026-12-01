@@ -1,0 +1,51 @@
+{
+ "week": 12,
+ "topScorer": {
+  "team": "Ban defense & kickers",
+  "owner": "Gurv",
+  "points": 174.26
+ },
+ "matchups": [
+  {
+   "home": "High Character",
+   "homeOwner": "JM",
+   "homeScore": 102.94,
+   "away": "Destined for 3rd",
+   "awayOwner": "Zach",
+   "awayScore": 146.44
+  },
+  {
+   "home": "Vice City Golf Club",
+   "homeOwner": "Triangle",
+   "homeScore": 90.9,
+   "away": "MILFs",
+   "awayOwner": "Masten",
+   "awayScore": 130.84
+  },
+  {
+   "home": "Ban defense & kickers",
+   "homeOwner": "Gurv",
+   "homeScore": 174.26,
+   "away": "end my suffering",
+   "awayOwner": "Janny",
+   "awayScore": 156.56
+  },
+  {
+   "home": "Ban Gibbs Bye",
+   "homeOwner": "Nick",
+   "homeScore": 129.22,
+   "away": "Chasing Victory",
+   "awayOwner": "Chris",
+   "awayScore": 84.7
+  },
+  {
+   "home": "on to 2027",
+   "homeOwner": "Librizzi",
+   "homeScore": 104.84,
+   "away": "I wish the lord would take me",
+   "awayOwner": "Brian",
+   "awayScore": 146.04
+  }
+ ],
+ "rankings": null
+}
