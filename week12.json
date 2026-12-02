@@ -47,5 +47,216 @@
    "awayScore": 146.04
   }
  ],
- "rankings": null
+ "rankings": [
+  {
+   "rank": 1,
+   "team": "Ban Gibbs Bye",
+   "owner": "Nick",
+   "record": "9-3",
+   "overallRecord": "64-44",
+   "cons": "#2",
+   "ppg": "#1, 134ppg",
+   "rosRoster": "#1",
+   "poOdds": 1.0,
+   "score": 1.6714285714285713,
+   "ros": {
+    "QB": 6,
+    "RB": 1,
+    "WR": 3,
+    "TE": 3,
+    "K": 7,
+    "DST": 6,
+    "FLEX": 7
+   }
+  },
+  {
+   "rank": 2,
+   "team": "Destined for 3rd",
+   "owner": "Zach",
+   "record": "8-4",
+   "overallRecord": "67-41",
+   "cons": "#1",
+   "ppg": "#2, 128ppg",
+   "rosRoster": "#2",
+   "poOdds": 1.0,
+   "score": 2.7142857142857144,
+   "ros": {
+    "QB": 1,
+    "RB": 6,
+    "WR": 7,
+    "TE": 5,
+    "K": 1,
+    "DST": 5,
+    "FLEX": 1
+   }
+  },
+  {
+   "rank": 3,
+   "team": "High Character",
+   "owner": "JM",
+   "record": "8-4",
+   "overallRecord": "53-55",
+   "cons": "#3",
+   "ppg": "#6, 120ppg",
+   "rosRoster": "#4",
+   "poOdds": 1.0,
+   "score": 3.8857142857142857,
+   "ros": {
+    "QB": 2,
+    "RB": 8,
+    "WR": 5,
+    "TE": 7,
+    "K": 3,
+    "DST": 8,
+    "FLEX": 3
+   }
+  },
+  {
+   "rank": 4,
+   "team": "Ban defense & kickers",
+   "owner": "Gurv",
+   "record": "7-5",
+   "overallRecord": "65-43",
+   "cons": "#7",
+   "ppg": "#3, 123ppg",
+   "rosRoster": "#3",
+   "poOdds": 0.99,
+   "score": 4.242857142857143,
+   "ros": {
+    "QB": 4,
+    "RB": 5,
+    "WR": 4,
+    "TE": 1,
+    "K": 6,
+    "DST": 10,
+    "FLEX": 4
+   }
+  },
+  {
+   "rank": 5,
+   "team": "MILFs",
+   "owner": "Masten",
+   "record": "6-6",
+   "overallRecord": "43-65",
+   "cons": "#4",
+   "ppg": "#8, 115ppg",
+   "rosRoster": "#9",
+   "poOdds": 0.65,
+   "score": 7.928571428571429,
+   "ros": {
+    "QB": 5,
+    "RB": 10,
+    "WR": 1,
+    "TE": 10,
+    "K": 10,
+    "DST": 9,
+    "FLEX": 10
+   }
+  },
+  {
+   "rank": 6,
+   "team": "on to 2027",
+   "owner": "Librizzi",
+   "record": "5-7",
+   "overallRecord": "53-55",
+   "cons": "#6",
+   "ppg": "#5, 121ppg",
+   "rosRoster": "#7",
+   "poOdds": 0.3,
+   "score": 8.328571428571427,
+   "ros": {
+    "QB": 9,
+    "RB": 4,
+    "WR": 6,
+    "TE": 6,
+    "K": 9,
+    "DST": 3,
+    "FLEX": 8
+   }
+  },
+  {
+   "rank": 7,
+   "team": "I wish the lord would take me",
+   "owner": "Brian",
+   "record": "5-7",
+   "overallRecord": "57-51",
+   "cons": "#9",
+   "ppg": "#7, 120ppg",
+   "rosRoster": "#8",
+   "poOdds": 0.42,
+   "score": 8.428571428571429,
+   "ros": {
+    "QB": 7,
+    "RB": 3,
+    "WR": 8,
+    "TE": 8,
+    "K": 5,
+    "DST": 4,
+    "FLEX": 6
+   }
+  },
+  {
+   "rank": 8,
+   "team": "Vice City Golf Club",
+   "owner": "Triangle",
+   "record": "6-6",
+   "overallRecord": "47-61",
+   "cons": "#10",
+   "ppg": "#9, 114ppg",
+   "rosRoster": "#10",
+   "poOdds": 0.62,
+   "score": 8.828571428571427,
+   "ros": {
+    "QB": 8,
+    "RB": 9,
+    "WR": 9,
+    "TE": 2,
+    "K": 2,
+    "DST": 7,
+    "FLEX": 5
+   }
+  },
+  {
+   "rank": 9,
+   "team": "end my suffering",
+   "owner": "Janny",
+   "record": "2-10",
+   "overallRecord": "52-56",
+   "cons": "#5",
+   "ppg": "#4, 121ppg",
+   "rosRoster": "#5",
+   "poOdds": 0.0,
+   "score": 9.185714285714285,
+   "ros": {
+    "QB": 10,
+    "RB": 2,
+    "WR": 10,
+    "TE": 4,
+    "K": 4,
+    "DST": 1,
+    "FLEX": 2
+   }
+  },
+  {
+   "rank": 10,
+   "team": "Chasing Victory",
+   "owner": "Chris",
+   "record": "4-8",
+   "overallRecord": "39-69",
+   "cons": "#8",
+   "ppg": "#10, 114ppg",
+   "rosRoster": "#6",
+   "poOdds": 0.02,
+   "score": 10,
+   "ros": {
+    "QB": 3,
+    "RB": 7,
+    "WR": 2,
+    "TE": 9,
+    "K": 8,
+    "DST": 2,
+    "FLEX": 9
+   }
+  }
+ ]
 }
