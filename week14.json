@@ -1,0 +1,51 @@
+{
+  "week": 14,
+  "topScorer": {
+    "team": "Destined for 3rd",
+    "owner": "Zach",
+    "points": 164.74
+  },
+  "matchups": [
+    {
+      "home": "High Character",
+      "homeOwner": "JM",
+      "homeScore": 122.38,
+      "away": "on to 2027",
+      "awayOwner": "Librizzi",
+      "awayScore": 87.84
+    },
+    {
+      "home": "Vice City Golf Club",
+      "homeOwner": "Triangle",
+      "homeScore": 95.66,
+      "away": "end my suffering",
+      "awayOwner": "Janny",
+      "awayScore": 130.24
+    },
+    {
+      "home": "Ban defense & kickers",
+      "homeOwner": "Gurv",
+      "homeScore": 104.22,
+      "away": "Ban Gibbs Bye",
+      "awayOwner": "Nick",
+      "awayScore": 132.74
+    },
+    {
+      "home": "MILFs",
+      "homeOwner": "Masten",
+      "homeScore": 129.94,
+      "away": "I wish the lord would take me",
+      "awayOwner": "Brian",
+      "awayScore": 110.76
+    },
+    {
+      "home": "Destined for 3rd",
+      "homeOwner": "Zach",
+      "homeScore": 164.74,
+      "away": "Chasing Victory",
+      "awayOwner": "Chris",
+      "awayScore": 113.18
+    }
+  ],
+  "rankings": null
+}
