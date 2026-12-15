@@ -1,5 +1,5 @@
 {
-  "payout_note": "$1,000 for 1st, $510 for 2nd (2021\u20132025) or $545 for 2nd (2019/2020, 13-week seasons), $35/week high scorer.",
+  "payout_note": "$1,000 for 1st, $510 for 2nd (2021–2025) or $545 for 2nd (2019/2020, 13-week seasons), $35/week high scorer.",
   "leaderboard": [
     {
       "owner": "Brian",
@@ -238,12 +238,12 @@
     },
     {
       "owner": "Nick",
-      "total": 1385,
+      "total": 1420,
       "breakdown": [
         {
           "year": "2026",
-          "note": "3 weekly high scores",
-          "amount": 105
+          "note": "4 weekly high scores",
+          "amount": 140
         },
         {
           "year": "2025",

@@ -800,11 +800,21 @@
         showWeek('preseason');
         return;
       }
+      const hasRanks = x => Array.isArray(x.rankings) && x.rankings.length;
       container.innerHTML = weeks.map(w => {
         const n = w.week;
-        const ranked = Array.isArray(w.rankings) && w.rankings.length;
+        const ranked = hasRanks(w);
+        // A week with no rankings that is followed by a ranked week was
+        // skipped (never published), as opposed to one still pending.
+        const skipped = !ranked && weeks.some(x => x.week > n && hasRanks(x));
         const body = ranked
           ? `<div id="week${n}-list"></div>`
+          : skipped
+          ? `<div class="coming-soon">
+               <span class="coming-soon-emoji">&#128244;</span>
+               <div>No Rankings This Week</div>
+               <p>Week ${n} Power Rankings weren't published. The final scoreboard is below, and the next rankings pick up from the last published week.</p>
+             </div>`
           : `<div class="coming-soon">
                <span class="coming-soon-emoji">&#9203;</span>
                <div>Coming Soon</div>
@@ -845,10 +855,14 @@
 
       weeks.forEach((w, i) => {
         if (Array.isArray(w.rankings) && w.rankings.length) {
-          const prev = i === 0 ? null : weeks[i - 1];
-          const prevMap = i === 0
-            ? PRESEASON_BY_OWNER
-            : Object.fromEntries((prev.rankings || []).map(t => [t.owner, t.rank]));
+          // Baseline = the most recent earlier week that has rankings
+          // (skips any week whose rankings were never published).
+          let prev = null;
+          for (let j = i - 1; j >= 0; j--) { if (hasRanks(weeks[j])) { prev = weeks[j]; break; } }
+          const prevMap = prev
+            ? Object.fromEntries(prev.rankings.map(t => [t.owner, t.rank]))
+            : PRESEASON_BY_OWNER;
+          const prevLabel = prev && prev.week !== w.week - 1 ? `since Week ${prev.week}` : 'from last week';
           const history = owner => {
             const pts = [];
             if (PRESEASON_BY_OWNER[owner] !== undefined) pts.push({ label: 'D', rank: PRESEASON_BY_OWNER[owner], draft: true });
@@ -858,7 +872,7 @@
             });
             return pts;
           };
-          renderWeekList(`week${w.week}-list`, w.rankings, prevMap, history);
+          renderWeekList(`week${w.week}-list`, w.rankings, prevMap, history, prevLabel);
         }
         if (w.matchups && w.matchups.length) renderMatchups(w.matchups, `week${w.week}-matchup-list`);
       });
@@ -1035,7 +1049,7 @@
     // order for Week 1, the prior week's rankings after that);
     // historyFor(owner) returns that owner's rank path for the
     // sparkline.
-    function renderWeekList(containerId, teams, prevRankMap, historyFor) {
+    function renderWeekList(containerId, teams, prevRankMap, historyFor, prevLabel = 'from last week') {
       const list = document.getElementById(containerId);
       if (!teams || !teams.length) {
         list.innerHTML = '<div class="empty">No teams found.</div>';
@@ -1047,8 +1061,8 @@
         let deltaSymbol = '<span class="week-delta flat">' + DELTA_ICON.flat + '</span>';
         if (prevRank !== undefined) {
           const diff = prevRank - t.rank;
-          if (diff > 0) deltaSymbol = `<span class="week-delta up" title="Up ${diff} from last week">${DELTA_ICON.up}<span class="dn">${diff}</span></span>`;
-          else if (diff < 0) deltaSymbol = `<span class="week-delta down" title="Down ${-diff} from last week">${DELTA_ICON.down}<span class="dn">${-diff}</span></span>`;
+          if (diff > 0) deltaSymbol = `<span class="week-delta up" title="Up ${diff} ${prevLabel}">${DELTA_ICON.up}<span class="dn">${diff}</span></span>`;
+          else if (diff < 0) deltaSymbol = `<span class="week-delta down" title="Down ${-diff} ${prevLabel}">${DELTA_ICON.down}<span class="dn">${-diff}</span></span>`;
         }
 
         const rosData = t.ros;

@@ -1,0 +1,51 @@
+{
+  "week": 13,
+  "topScorer": {
+    "team": "Ban Gibbs Bye",
+    "owner": "Nick",
+    "points": 161.66
+  },
+  "matchups": [
+    {
+      "home": "High Character",
+      "homeOwner": "JM",
+      "homeScore": 101.64,
+      "away": "Ban defense & kickers",
+      "awayOwner": "Gurv",
+      "awayScore": 110.2
+    },
+    {
+      "home": "Vice City Golf Club",
+      "homeOwner": "Triangle",
+      "homeScore": 109.3,
+      "away": "I wish the lord would take me",
+      "awayOwner": "Brian",
+      "awayScore": 129.42
+    },
+    {
+      "home": "Ban Gibbs Bye",
+      "homeOwner": "Nick",
+      "homeScore": 161.66,
+      "away": "Destined for 3rd",
+      "awayOwner": "Zach",
+      "awayScore": 107.78
+    },
+    {
+      "home": "MILFs",
+      "homeOwner": "Masten",
+      "homeScore": 81.02,
+      "away": "Chasing Victory",
+      "awayOwner": "Chris",
+      "awayScore": 142.62
+    },
+    {
+      "home": "on to 2027",
+      "homeOwner": "Librizzi",
+      "homeScore": 101.18,
+      "away": "end my suffering",
+      "awayOwner": "Janny",
+      "awayScore": 77.68
+    }
+  ],
+  "rankings": null
+}
