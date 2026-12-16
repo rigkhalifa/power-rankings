@@ -155,6 +155,10 @@
   .week-ros-heading { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 6px; }
   .trophy { color: var(--trophy); font-size: 14px; margin-left: 6px; }
   .medal { font-size: 14px; margin-left: 6px; }
+  .cut-line { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); text-align: center; padding: 10px 0; border-bottom: 1px dashed var(--ink-muted); }
+  .ly-row .lyowner { display: block; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; color: var(--ink-muted); font-weight: 400; margin-top: 2px; }
+  .ly-row .lyowner .nw { white-space: nowrap; }
+  .ly-row .lystats small { display: block; font-size: 11px; margin-top: 2px; }
   .playoff-mark { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-muted); margin-left: 4px; }
   .chev { font-family: 'IBM Plex Mono', monospace; color: var(--ink-muted); font-size: 14px; align-self: center; transition: transform 0.15s; }
   .chev.open { transform: rotate(90deg); }
@@ -801,19 +805,22 @@
         return;
       }
       const hasRanks = x => Array.isArray(x.rankings) && x.rankings.length;
+      const regDone = weeks.some(x => x.week === REG_WEEKS);
       container.innerHTML = weeks.map(w => {
         const n = w.week;
         const ranked = hasRanks(w);
         // A week with no rankings that is followed by a ranked week was
         // skipped (never published), as opposed to one still pending.
-        const skipped = !ranked && weeks.some(x => x.week > n && hasRanks(x));
+        // Once the regular season is complete, any unranked regular-season
+        // week is final too (it won't be filled in later).
+        const skipped = !ranked && (weeks.some(x => x.week > n && hasRanks(x)) || (regDone && n <= REG_WEEKS));
         const body = ranked
           ? `<div id="week${n}-list"></div>`
           : skipped
           ? `<div class="coming-soon">
                <span class="coming-soon-emoji">&#128244;</span>
                <div>No Rankings This Week</div>
-               <p>Week ${n} Power Rankings weren't published. The final scoreboard is below, and the next rankings pick up from the last published week.</p>
+               <p>Week ${n} Power Rankings weren't published. The final scoreboard is below${regDone && n <= REG_WEEKS ? ', and the final regular-season standings are under Regular Season Final' : ''}.</p>
              </div>`
           : `<div class="coming-soon">
                <span class="coming-soon-emoji">&#9203;</span>
@@ -843,6 +850,8 @@
           ${body}${board}
         </div>`;
       }).join('');
+
+      if (regDone) container.insertAdjacentHTML('afterbegin', renderRegularSeasonFinal(weeks.filter(x => x.week <= REG_WEEKS)));
 
       // Dropdown: newest week first, Draft stays last.
       const draftOpt = select.querySelector('option[value="preseason"]');
@@ -877,9 +886,116 @@
         if (w.matchups && w.matchups.length) renderMatchups(w.matchups, `week${w.week}-matchup-list`);
       });
 
-      const latest = `week${weeks[weeks.length - 1].week}`;
+      if (regDone) {
+        const o = document.createElement('option');
+        o.value = 'regfinal';
+        o.textContent = 'Regular Season Final';
+        select.insertBefore(o, select.firstChild);
+      }
+      const lastWeek = weeks[weeks.length - 1];
+      // Land on the final standings until a playoff week with rankings exists.
+      const latest = regDone && !(lastWeek.week > REG_WEEKS && hasRanks(lastWeek)) ? 'regfinal' : `week${lastWeek.week}`;
       select.value = latest;
       showWeek(latest);
+    }
+
+    // Regular-season length and playoff field (6 teams, top 2 get byes).
+    const REG_WEEKS = 14, PLAYOFF_TEAMS = 6, BYE_TEAMS = 2;
+
+    // Final regular-season standings, computed from the weekly
+    // scoreboards: record, points for/against, PPG, all-play record,
+    // weekly high scores, and last published power rank. Ties in record
+    // are broken by points for (matches Yahoo's standings).
+    function renderRegularSeasonFinal(regWeeks) {
+      const t = {};
+      const get = (owner, team) => (t[owner] ||= { owner, team, w: 0, l: 0, pf: 0, pa: 0, aw: 0, al: 0, hs: 0 });
+      const scores = [];
+      regWeeks.forEach(wk => {
+        const sc = [];
+        (wk.matchups || []).forEach(m => {
+          [['home', 'away'], ['away', 'home']].forEach(([a, b]) => {
+            const r = get(m[a + 'Owner'], m[a]);
+            r.team = m[a];
+            r.pf += m[a + 'Score']; r.pa += m[b + 'Score'];
+            if (m[a + 'Score'] > m[b + 'Score']) r.w++; else r.l++;
+            sc.push([m[a + 'Owner'], m[a + 'Score']]);
+            scores.push({ owner: m[a + 'Owner'], score: m[a + 'Score'], week: wk.week });
+          });
+        });
+        sc.forEach(([o, v]) => sc.forEach(([o2, v2]) => { if (o !== o2) { if (v > v2) t[o].aw++; else t[o].al++; } }));
+        if (wk.topScorer && t[wk.topScorer.owner]) t[wk.topScorer.owner].hs++;
+      });
+      const lastRanked = regWeeks.filter(x => Array.isArray(x.rankings) && x.rankings.length).pop();
+      const prMap = lastRanked ? Object.fromEntries(lastRanked.rankings.map(r => [r.owner, r.rank])) : {};
+      const rows = Object.values(t).sort((a, b) => (b.w - a.w) || (b.pf - a.pf));
+      const g = regWeeks.length;
+      const rowsHtml = rows.map((r, i) => {
+        const mark = i < BYE_TEAMS ? '&nbsp;<span class="playoff-mark">-y</span>' : (i < PLAYOFF_TEAMS ? '&nbsp;<span class="playoff-mark">-x</span>' : '');
+        const cut = i === PLAYOFF_TEAMS ? '<div class="cut-line">Playoff line</div>' : '';
+        const pr = prMap[r.owner] ? ` &middot; PR #${prMap[r.owner]}` : '';
+        return `${cut}
+        <div class="ly-row" data-owner="${r.owner}">
+          <div class="rank">${i + 1}</div>
+          <div class="lyname">${r.team}${mark}<span class="lyowner">${[r.owner, `${r.pf.toFixed(2)} PF`, `${r.pa.toFixed(2)} PA`, `${r.aw}-${r.al} all-play`].concat(prMap[r.owner] ? [`PR #${prMap[r.owner]}`] : []).map(x => `<span class="nw">${x}</span>`).join(' &middot; ')}</span></div>
+          <div class="lystats">${r.w}-${r.l}<small>${(r.pf / g).toFixed(1)} ppg</small></div>
+        </div>`;
+      }).join('');
+      // Playoff bracket by seed: 1-2 byes, 3v6 and 4v5 quarterfinals,
+      // 1 meets the 4/5 winner and 2 meets the 3/6 winner in the semis.
+      const seed = n => rows[n - 1];
+      const sRow = n => `<div class="bracket-game-row" data-owner="${seed(n).owner}"><span>${seed(n).team}</span><span class="bracket-game-score">#${n}</span></div>`;
+      const tbd = txt => `<div class="bracket-game-row loser"><span>${txt}</span><span class="bracket-game-score">TBD</span></div>`;
+      const bracketHtml = `
+            <div class="bracket-round"><h3>Byes</h3>
+              <div class="bracket-game">${sRow(1)}${sRow(2)}</div></div>
+            <div class="bracket-round"><h3>Quarterfinal</h3>
+              <div class="bracket-game">${sRow(4)}${sRow(5)}</div>
+              <div class="bracket-game">${sRow(3)}${sRow(6)}</div></div>
+            <div class="bracket-round"><h3>Semifinal</h3>
+              <div class="bracket-game">${sRow(1)}${tbd('Winner #4 / #5')}</div>
+              <div class="bracket-game">${sRow(2)}${tbd('Winner #3 / #6')}</div></div>
+            <div class="bracket-round"><h3>Championship</h3>
+              <div class="bracket-game">${tbd('Semifinal winners')}</div></div>`;
+      const hs = rows.filter(r => r.hs).sort((a, b) => b.hs - a.hs).map(r => `
+        <div class="trophy-row" data-owner="${r.owner}">
+          <div class="trophy-team">${r.team}</div>
+          <div class="trophy-count">${r.hs} week${r.hs > 1 ? 's' : ''}</div>
+        </div>`).join('');
+      const hi = scores.reduce((a, b) => b.score > a.score ? b : a);
+      const lo = scores.reduce((a, b) => b.score < a.score ? b : a);
+      const avg = scores.reduce((a, b) => a + b.score, 0) / scores.length;
+      const luck = rows.map(r => ({ r, d: r.w / g - r.aw / (r.aw + r.al) })).sort((a, b) => b.d - a.d);
+      const best = rows.reduce((a, b) => (b.aw > a.aw ? b : a));
+      return `
+        <div id="regfinal-content" class="week-content" style="display:none;">
+          <div class="masthead week-masthead">
+            <h1>Regular Season Final</h1>
+            <p>Final standings after Week ${REG_WEEKS}. Ties broken by points for.${lastRanked ? ` PR = last published power rank (Week ${lastRanked.week}).` : ''}</p>
+            <p class="year-legend">-y clinched bye &middot; -x clinched playoff spot</p>
+            <hr class="rule">
+          </div>
+          ${rowsHtml}
+          <div class="digest">
+            <h2>Playoff Bracket</h2>
+            <p class="sub">Seeds from final standings &middot; top two seeds on a first-round bye</p>
+            <div class="bracket-rounds">${bracketHtml}</div>
+          </div>
+          <div class="digest">
+            <h2>Weekly High-Scorer</h2>
+            <p class="sub">Number of weeks each team posted the league's top score</p>
+            <div class="digest-grid">${hs}</div>
+          </div>
+          <div class="digest">
+            <h2>Regular season at a glance</h2>
+            <ul class="glance-list">
+              <li>Highest score: <b>${t[hi.owner].team}</b>, ${hi.score.toFixed(2)} (Week ${hi.week})</li>
+              <li>Lowest score: <b>${t[lo.owner].team}</b>, ${lo.score.toFixed(2)} (Week ${lo.week})</li>
+              <li>League average: <b>${avg.toFixed(1)}</b> points per week</li>
+              <li>Best all-play record: <b>${best.team}</b>, ${best.aw}-${best.al}</li>
+              <li>Luckiest (record vs. all-play): <b>${luck[0].r.team}</b> &middot; Unluckiest: <b>${luck[luck.length - 1].r.team}</b></li>
+            </ul>
+          </div>
+        </div>`;
     }
 
     function showWeek(v) {
