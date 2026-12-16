@@ -288,7 +288,7 @@
       <button class="tab-btn active" data-view="current">2026 Season</button>
       <button class="tab-btn" data-view="history">Winnings</button>
       <button class="tab-btn" data-view="trophycase">Trophy Case</button>
-      <button class="tab-btn" data-view="wins">2019&ndash;2025 Combined Stats</button>
+      <button class="tab-btn" data-view="wins">2019&ndash;2026 Combined Stats</button>
       <select id="season-review-select" class="tab-select">
         <option value="">Season review&hellip;</option>
         <option value="y2025">2025</option>
@@ -381,18 +381,20 @@
 
     <div id="view-wins" style="display:none;">
       <div class="masthead">
-        <h1>2019&ndash;2025 Combined Stats</h1>
+        <h1>2019&ndash;2026 Combined Stats</h1>
         <hr class="rule">
       </div>
       <div class="digest">
         <h2>Regular season</h2>
+        <p class="sub">2019&ndash;2026, including the completed 2026 regular season</p>
         <div class="wins-header"><span></span><span class="sortable" data-sort="win_pct">Actual (win %)</span><span class="sortable" data-sort="overall_pct">Overall (win %)</span><span class="sortable" data-sort="ppg">PPG</span></div>
         <div id="wins-list"></div>
       </div>
 
       <div class="digest">
         <h2>Playoffs</h2>
-        <p class="sub">Playoff record and appearances (bye), 2019&ndash;2025</p>
+        <p class="sub">Playoff record and appearances (bye), 2019&ndash;2025*</p>
+        <p class="sub" style="font-size:12px;">*2026 playoffs will be added after the championship. PPG delta compares to 2019&ndash;2025 regular-season PPG.</p>
         <div class="playoffs-header"><span></span><span class="sortable" data-sort="playoff_record">Playoff record</span><span class="sortable" data-sort="playoff_apps">Appearances (bye)</span><span class="sortable" data-sort="championship_record">Championship</span><span class="sortable" data-sort="pppg">PPG (vs regular season)</span></div>
         <div id="playoffs-list"></div>
       </div>
@@ -1547,7 +1549,9 @@
       });
     }
     function renderPlayoffs(data) {
-      playoffsData = data;
+      // Owners with no completed playoff seasons yet (e.g. a 2026 rookie)
+      // appear in the regular-season table only.
+      playoffsData = { ...data, leaderboard: data.leaderboard.filter(o => o.pppg != null) };
       renderPlayoffsRows(null);
       document.querySelectorAll('.playoffs-header .sortable').forEach(el => {
         el.addEventListener('click', () => {
