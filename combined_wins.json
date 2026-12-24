@@ -8,12 +8,12 @@
       "overall_record": "591-399",
       "overall_pct": 0.597,
       "ppg": 127.7,
-      "playoff_apps": 4,
-      "top_seed_apps": 2,
+      "playoff_apps": 5,
+      "top_seed_apps": 3,
       "championship_record": "0-0",
       "playoff_record": "1-4",
       "pppg": 111.4,
-      "playoff_delta": -16.1
+      "playoff_delta": -16.3
     },
     {
       "owner": "Nick",
@@ -23,12 +23,12 @@
       "overall_record": "537-453",
       "overall_pct": 0.542,
       "ppg": 123.8,
-      "playoff_apps": 5,
-      "top_seed_apps": 2,
+      "playoff_apps": 6,
+      "top_seed_apps": 3,
       "championship_record": "1-0",
       "playoff_record": "4-4",
       "pppg": 126.0,
-      "playoff_delta": 3.9
+      "playoff_delta": 2.2
     },
     {
       "owner": "Triangle",
@@ -43,7 +43,7 @@
       "championship_record": "0-2",
       "playoff_record": "2-6",
       "pppg": 117.5,
-      "playoff_delta": -4.7
+      "playoff_delta": -3.5
     },
     {
       "owner": "Brian",
@@ -53,12 +53,12 @@
       "overall_record": "571-419",
       "overall_pct": 0.577,
       "ppg": 125.6,
-      "playoff_apps": 6,
+      "playoff_apps": 7,
       "top_seed_apps": 2,
       "championship_record": "1-3",
-      "playoff_record": "8-5",
-      "pppg": 123.1,
-      "playoff_delta": -3.1
+      "playoff_record": "9-5",
+      "pppg": 124.6,
+      "playoff_delta": -1.0
     },
     {
       "owner": "Gurv",
@@ -68,12 +68,12 @@
       "overall_record": "551-439",
       "overall_pct": 0.557,
       "ppg": 124.6,
-      "playoff_apps": 4,
+      "playoff_apps": 5,
       "top_seed_apps": 1,
       "championship_record": "1-1",
-      "playoff_record": "6-3",
-      "pppg": 144.2,
-      "playoff_delta": 19.0
+      "playoff_record": "6-4",
+      "pppg": 140.4,
+      "playoff_delta": 15.8
     },
     {
       "owner": "JM",
@@ -83,12 +83,12 @@
       "overall_record": "509-481",
       "overall_pct": 0.514,
       "ppg": 121.0,
-      "playoff_apps": 4,
+      "playoff_apps": 5,
       "top_seed_apps": 0,
       "championship_record": "2-0",
-      "playoff_record": "7-2",
-      "pppg": 139.8,
-      "playoff_delta": 18.5
+      "playoff_record": "7-3",
+      "pppg": 136.5,
+      "playoff_delta": 15.5
     },
     {
       "owner": "Masten",
@@ -98,12 +98,12 @@
       "overall_record": "478-512",
       "overall_pct": 0.483,
       "ppg": 119.0,
-      "playoff_apps": 5,
+      "playoff_apps": 6,
       "top_seed_apps": 2,
       "championship_record": "2-0",
-      "playoff_record": "5-3",
-      "pppg": 127.7,
-      "playoff_delta": 7.9
+      "playoff_record": "6-3",
+      "pppg": 125.9,
+      "playoff_delta": 6.9
     },
     {
       "owner": "Pat",
@@ -133,7 +133,7 @@
       "championship_record": "0-0",
       "playoff_record": "0-2",
       "pppg": 103.9,
-      "playoff_delta": -6.3
+      "playoff_delta": -7.2
     },
     {
       "owner": "Chris",
@@ -163,10 +163,11 @@
       "championship_record": "0-0",
       "playoff_record": "0-2",
       "pppg": 104.5,
-      "playoff_delta": -11.4
+      "playoff_delta": -11.8
     }
   ],
   "years_included": "2019–2026",
-  "playoffs_years_included": "2019–2025",
-  "note": "Regular-season stats include 2026 (complete). Playoff stats are 2019–2025 only until the 2026 playoffs finish; playoff_delta compares to 2019–2025 regular-season PPG."
+  "playoffs_years_included": "2019–2026 (2026 through quarterfinals)",
+  "note": "Regular-season stats include 2026. Playoff stats include 2026 through the quarterfinals; playoff_delta compares to 2019–2026 regular-season PPG.",
+  "playoffs_note": "*2026 is through the quarterfinals. PPG difference is vs. 2019–2026 regular-season PPG."
 }

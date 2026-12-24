@@ -393,8 +393,8 @@
 
       <div class="digest">
         <h2>Playoffs</h2>
-        <p class="sub">Playoff record and appearances (bye), 2019&ndash;2025*</p>
-        <p class="sub" style="font-size:12px;">*2026 playoffs will be added after the championship. PPG delta compares to 2019&ndash;2025 regular-season PPG.</p>
+        <p class="sub">Playoff record and appearances (bye), 2019&ndash;2026*</p>
+        <p class="sub" id="playoffs-note" style="font-size:12px;"></p>
         <div class="playoffs-header"><span></span><span class="sortable" data-sort="playoff_record">Playoff record</span><span class="sortable" data-sort="playoff_apps">Appearances (bye)</span><span class="sortable" data-sort="championship_record">Championship</span><span class="sortable" data-sort="pppg">PPG (vs regular season)</span></div>
         <div id="playoffs-list"></div>
       </div>
@@ -725,11 +725,17 @@
       return { week: n, topScorer: null, matchups: [], rankings };
     }
 
-    const weeksPromise = Promise.all(Array.from({ length: MAX_WEEKS }, (_, i) => loadWeek(i + 1)))
-      .then(all => {
+    // Current-season playoff results by round; bracket shows TBD without it.
+    const playoffsPromise = fetch('playoffs_2026.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+
+    const weeksPromise = Promise.all([
+      Promise.all(Array.from({ length: MAX_WEEKS }, (_, i) => loadWeek(i + 1))),
+      playoffsPromise
+    ])
+      .then(([all, playoffs]) => {
         const weeks = [];
         for (const w of all) { if (!w) break; weeks.push(w); }
-        renderSeason(weeks);
+        renderSeason(weeks, playoffs);
         return weeks;
       })
       .catch(err => {
@@ -798,7 +804,7 @@
       applyMyTeamHighlight();
     });
 
-    function renderSeason(weeks) {
+    function renderSeason(weeks, playoffs) {
       const container = document.getElementById('week-views');
       const select = document.getElementById('week-select');
       if (!weeks.length) {
@@ -853,7 +859,7 @@
         </div>`;
       }).join('');
 
-      if (regDone) container.insertAdjacentHTML('afterbegin', renderRegularSeasonFinal(weeks.filter(x => x.week <= REG_WEEKS)));
+      if (regDone) container.insertAdjacentHTML('afterbegin', renderRegularSeasonFinal(weeks.filter(x => x.week <= REG_WEEKS), playoffs));
 
       // Dropdown: newest week first, Draft stays last.
       const draftOpt = select.querySelector('option[value="preseason"]');
@@ -908,7 +914,7 @@
     // scoreboards: record, points for/against, PPG, all-play record,
     // weekly high scores, and last published power rank. Ties in record
     // are broken by points for (matches Yahoo's standings).
-    function renderRegularSeasonFinal(regWeeks) {
+    function renderRegularSeasonFinal(regWeeks, playoffs) {
       const t = {};
       const get = (owner, team) => (t[owner] ||= { owner, team, w: 0, l: 0, pf: 0, pa: 0, aw: 0, al: 0, hs: 0 });
       const scores = [];
@@ -945,19 +951,30 @@
       // Playoff bracket by seed: 1-2 byes, 3v6 and 4v5 quarterfinals,
       // 1 meets the 4/5 winner and 2 meets the 3/6 winner in the semis.
       const seed = n => rows[n - 1];
-      const sRow = n => `<div class="bracket-game-row" data-owner="${seed(n).owner}"><span>${seed(n).team}</span><span class="bracket-game-score">#${n}</span></div>`;
-      const tbd = txt => `<div class="bracket-game-row loser"><span>${txt}</span><span class="bracket-game-score">TBD</span></div>`;
+      const seedOf = o => rows.findIndex(r => r.owner === o) + 1;
+      const played = playoffs || {};
+      // Final result for a pairing ({w, ws, l, ls}), or undefined if unplayed.
+      const result = (rd, a, b) => a && b && (played[rd] || []).find(g => (g.w === a && g.l === b) || (g.w === b && g.l === a));
+      const slot = (o, res, txt) => {
+        if (!o) return `<div class="bracket-game-row loser"><span>${txt}</span><span class="bracket-game-score">TBD</span></div>`;
+        const cls = res ? (res.w === o ? ' winner' : ' loser') : '';
+        const val = res ? (res.w === o ? res.ws : res.ls).toFixed(2) : '';
+        return `<div class="bracket-game-row${cls}" data-owner="${o}"><span>#${seedOf(o)} ${t[o].team}</span><span class="bracket-game-score">${val}</span></div>`;
+      };
+      const game = (rd, a, b, ta, tb) => {
+        const res = result(rd, a, b);
+        return { winner: res ? res.w : null, html: `<div class="bracket-game">${slot(a, res, ta)}${slot(b, res, tb)}</div>` };
+      };
+      const so = n => seed(n).owner;
+      const q1 = game('qf', so(4), so(5)), q2 = game('qf', so(3), so(6));
+      const s1 = game('sf', so(1), q1.winner, '', 'Winner #4 / #5'), s2 = game('sf', so(2), q2.winner, '', 'Winner #3 / #6');
+      const fin = game('f', s1.winner, s2.winner, 'Semifinal 1 winner', 'Semifinal 2 winner');
       const bracketHtml = `
             <div class="bracket-round"><h3>Byes</h3>
-              <div class="bracket-game">${sRow(1)}${sRow(2)}</div></div>
-            <div class="bracket-round"><h3>Quarterfinal</h3>
-              <div class="bracket-game">${sRow(4)}${sRow(5)}</div>
-              <div class="bracket-game">${sRow(3)}${sRow(6)}</div></div>
-            <div class="bracket-round"><h3>Semifinal</h3>
-              <div class="bracket-game">${sRow(1)}${tbd('Winner #4 / #5')}</div>
-              <div class="bracket-game">${sRow(2)}${tbd('Winner #3 / #6')}</div></div>
-            <div class="bracket-round"><h3>Championship</h3>
-              <div class="bracket-game">${tbd('Semifinal winners')}</div></div>`;
+              <div class="bracket-game">${slot(so(1))}${slot(so(2))}</div></div>
+            <div class="bracket-round"><h3>Quarterfinal</h3>${q1.html}${q2.html}</div>
+            <div class="bracket-round"><h3>Semifinal</h3>${s1.html}${s2.html}</div>
+            <div class="bracket-round"><h3>Championship</h3>${fin.html}</div>`;
       const hs = rows.filter(r => r.hs).sort((a, b) => b.hs - a.hs).map(r => `
         <div class="trophy-row" data-owner="${r.owner}">
           <div class="trophy-team">${r.team}</div>
@@ -1551,6 +1568,7 @@
     function renderPlayoffs(data) {
       // Owners with no completed playoff seasons yet (e.g. a 2026 rookie)
       // appear in the regular-season table only.
+      document.getElementById('playoffs-note').textContent = data.playoffs_note || '';
       playoffsData = { ...data, leaderboard: data.leaderboard.filter(o => o.pppg != null) };
       renderPlayoffsRows(null);
       document.querySelectorAll('.playoffs-header .sortable').forEach(el => {
